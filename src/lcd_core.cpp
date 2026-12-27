@@ -174,19 +174,10 @@ void lcd_write_pixels_stretched_keep_aspect(const uint16_t* pixels, uint8_t line
 
 // Writes pixels to screen or framebuffer
 void lcd_write_pixels(const uint16_t* pixels, uint8_t line, uint_fast16_t count) {
-  switch (scalingMode)
-  {
-  case ScalingMode::STRETCH:
-    lcd_write_pixels_stretched(pixels, line, count);
-    break;
-  case ScalingMode::STRETCH_KEEP_ASPECT:
-    lcd_write_pixels_stretched_keep_aspect(pixels, line, count);
-    break;
-  case ScalingMode::NORMAL:
-  default:
-    lcd_write_pixels_normal(pixels, line, count);
-    break;
-  }
+  if (line % 9 == 8) return;
+  uint8_t mappedLine = line - (line / 9);
+  if (mappedLine >= DISPLAY_HEIGHT) return;
+  lcd_pushLine(0, 0, mappedLine, pixels, count);
 }
 
 
